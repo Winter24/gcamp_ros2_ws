@@ -35,6 +35,13 @@ def test_tree_mesh_and_texture_are_packaged():
     assert (tree / 'meshes' / 'Bark___0.jpg').is_file()
 
 
+def test_world_has_no_classic_material_or_saved_state():
+    root = ET.parse(WORLD).getroot()
+    text = WORLD.read_text(encoding='utf-8')
+    assert 'Gazebo.material' not in text
+    assert root.find('./world/state') is None
+
+
 def test_launch_uses_ros_gz_sim_and_forest2_gz():
     source = (PACKAGE_ROOT / 'launch' / 'launch_sim.launch.py').read_text(
         encoding='utf-8')
