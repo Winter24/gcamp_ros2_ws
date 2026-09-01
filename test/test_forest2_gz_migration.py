@@ -1,4 +1,5 @@
 from pathlib import Path
+import importlib.util
 import re
 import xml.etree.ElementTree as ET
 
@@ -77,3 +78,29 @@ def test_package_declares_ros_gz_sim_runtime_dependency():
     root = ET.parse(PACKAGE_ROOT / 'package.xml').getroot()
     dependencies = {element.text for element in root.findall('exec_depend')}
     assert 'ros_gz_sim' in dependencies
+
+
+def load_launch_module():
+    path = PACKAGE_ROOT / 'launch' / 'launch_sim.launch.py'
+    spec = importlib.util.spec_from_file_location('launch_sim', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_world_resolver_maps_supported_worlds():
+    resolver = load_launch_module().resolve_world_path
+    assert resolver('forest2', '/share') == '/share/worlds/forest2_gz.sdf'
+    assert resolver('forest3', '/share') == '/share/worlds/forest3_gz.sdf'
+
+
+def test_world_resolver_rejects_unsupported_world():
+    resolver = load_launch_module().resolve_world_path
+    with pytest.raises(ValueError, match='Unsupported world'):
+        resolver('../other', '/share')
+
+
+def test_forest2_remains_the_declared_default():
+    source = (PACKAGE_ROOT / 'launch' / 'launch_sim.launch.py').read_text(
+        encoding='utf-8')
+    assert "default_value='forest2'" in source
