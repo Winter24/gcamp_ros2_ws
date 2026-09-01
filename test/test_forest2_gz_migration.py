@@ -2,21 +2,27 @@ from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 
+import pytest
+
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[1]
-WORLD = PACKAGE_ROOT / 'worlds' / 'forest2_gz.sdf'
+WORLD_NAMES = ('forest2_gz.sdf', 'forest3_gz.sdf')
 
 
-def test_forest2_gz_is_valid_xml_without_classic_plugins():
-    root = ET.parse(WORLD).getroot()
+@pytest.mark.parametrize('world_name', WORLD_NAMES)
+def test_gz_world_is_valid_xml_without_classic_plugins(world_name):
+    world = PACKAGE_ROOT / 'worlds' / world_name
+    root = ET.parse(world).getroot()
     assert root.tag == 'sdf'
     filenames = [plugin.get('filename', '') for plugin in root.findall('.//plugin')]
     assert not any('MrsGazeboCommonResources' in name for name in filenames)
     assert not any('libgazebo' in name for name in filenames)
 
 
-def test_all_model_uris_have_packaged_model_directories():
-    text = WORLD.read_text(encoding='utf-8')
+@pytest.mark.parametrize('world_name', WORLD_NAMES)
+def test_all_model_uris_have_packaged_model_directories(world_name):
+    world = PACKAGE_ROOT / 'worlds' / world_name
+    text = world.read_text(encoding='utf-8')
     model_names = set(re.findall(r'model://([^/\s<]+)', text))
     assert model_names
     missing = [
@@ -35,9 +41,11 @@ def test_tree_mesh_and_texture_are_packaged():
     assert (tree / 'meshes' / 'Bark___0.jpg').is_file()
 
 
-def test_world_has_no_classic_material_or_saved_state():
-    root = ET.parse(WORLD).getroot()
-    text = WORLD.read_text(encoding='utf-8')
+@pytest.mark.parametrize('world_name', WORLD_NAMES)
+def test_world_has_no_classic_material_or_saved_state(world_name):
+    world = PACKAGE_ROOT / 'worlds' / world_name
+    root = ET.parse(world).getroot()
+    text = world.read_text(encoding='utf-8')
     assert 'Gazebo.material' not in text
     assert root.find('./world/state') is None
 
