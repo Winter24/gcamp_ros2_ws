@@ -33,3 +33,32 @@ def test_tree_mesh_and_texture_are_packaged():
     assert (tree / 'meshes' / 'tree_7.obj').is_file()
     assert (tree / 'meshes' / 'tree_7.mtl').is_file()
     assert (tree / 'meshes' / 'Bark___0.jpg').is_file()
+
+
+def test_launch_uses_ros_gz_sim_and_forest2_gz():
+    source = (PACKAGE_ROOT / 'launch' / 'launch_sim.launch.py').read_text(
+        encoding='utf-8')
+    assert "get_package_share_directory('ros_gz_sim')" in source
+    assert "'forest2_gz.sdf'" in source
+    assert "'GZ_SIM_RESOURCE_PATH'" in source
+    assert 'DeclareLaunchArgument(' in source
+    assert "'gui'" in source
+
+
+def test_launch_has_no_gazebo_classic_dependencies():
+    source = (PACKAGE_ROOT / 'launch' / 'launch_sim.launch.py').read_text(
+        encoding='utf-8')
+    forbidden = (
+        'gazebo_ros',
+        'GAZEBO_MODEL_PATH',
+        'GAZEBO_PLUGIN_PATH',
+        'gzserver.launch.py',
+        'gzclient.launch.py',
+    )
+    assert not any(item in source for item in forbidden)
+
+
+def test_package_declares_ros_gz_sim_runtime_dependency():
+    root = ET.parse(PACKAGE_ROOT / 'package.xml').getroot()
+    dependencies = {element.text for element in root.findall('exec_depend')}
+    assert 'ros_gz_sim' in dependencies
