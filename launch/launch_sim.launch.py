@@ -1,195 +1,179 @@
 import os
 
 from ament_index_python.packages import get_package_share_directory
-
-
 from launch import LaunchDescription
-from launch.actions import IncludeLaunchDescription, SetEnvironmentVariable, DeclareLaunchArgument
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.actions import OpaqueFunction
+from launch.actions import RegisterEventHandler
+from launch.actions import SetEnvironmentVariable
+from launch.event_handlers import OnProcessExit
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration
-from launch.conditions import IfCondition
-from launch_ros.substitutions import FindPackageShare
-
+from launch.substitutions import Command, LaunchConfiguration
 from launch_ros.actions import Node
 
 
+WORLD_FILES = {
+    'forest2': 'forest2_gz.sdf',
+    'forest3': 'forest3_gz.sdf',
+}
+
+
+def resolve_world_path(world_name, package_share):
+    try:
+        filename = WORLD_FILES[world_name]
+    except KeyError as error:
+        supported = ', '.join(WORLD_FILES)
+        raise ValueError(
+            f'Unsupported world {world_name!r}; choose one of: {supported}'
+        ) from error
+    return os.path.join(package_share, 'worlds', filename)
+
+
+def launch_gazebo(context, package_share, gz_launch):
+    world_name = LaunchConfiguration('world').perform(context)
+    gui_enabled = LaunchConfiguration('gui').perform(context).lower()
+    if gui_enabled not in ('true', 'false'):
+        raise ValueError("gui must be 'true' or 'false'")
+
+    world_path = resolve_world_path(world_name, package_share)
+    gz_args = f'-r {world_path}'
+    if gui_enabled == 'false':
+        gz_args = f'-s {gz_args}'
+
+    return [IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(gz_launch),
+        launch_arguments={'gz_args': gz_args}.items(),
+    )]
+
 
 def generate_launch_description():
+    package_share = get_package_share_directory('gcamp_gazebo')
+    ros_gz_share = get_package_share_directory('ros_gz_sim')
+    model_path = os.path.join(package_share, 'models')
+    existing_resources = os.environ.get('GZ_SIM_RESOURCE_PATH', '')
+    resource_path = model_path + (
+        os.pathsep + existing_resources if existing_resources else '')
+    gz_launch = os.path.join(ros_gz_share, 'launch', 'gz_sim.launch.py')
+    xacro_path = os.path.join(
+        package_share, 'description', 'robot.urdf.xacro')
+    bridge_config = os.path.join(
+        package_share, 'config', 'gz_bridge.yaml')
+    controllers_config = os.path.join(
+        package_share, 'config', 'gz_controllers.yaml')
+    robot_description = Command([
+        'xacro ', xacro_path,
+        ' use_ros2_control:=true',
+        ' sim_mode:=true',
+    ])
 
-
-    # Include the robot_state_publisher launch file, provided by our own package. Force sim time to be enabled
-    # !!! MAKE SURE YOU SET THE PACKAGE NAME CORRECTLY !!!
-
-    package_name='gcamp_gazebo' #<--- CHANGE ME
-
+    declare_world = DeclareLaunchArgument(
+        'world',
+        default_value='forest2',
+        description='Simulation world: forest2 or forest3.',
+    )
     declare_gui = DeclareLaunchArgument(
         'gui',
-        default_value='false',
-        description='Open the Gazebo 3D client window (gzclient). Default false = headless (saves RAM/VRAM for the webapp).'
+        default_value='true',
+        description='Open the Gazebo Sim graphical client.',
     )
-    world_file_name = "small_city_sdc_prius.world" #<--- CHANGE ME small_house
-    # publish_rate = 
-
-    pkg_path = os.path.join(get_package_share_directory(package_name))
-    world_path = os.path.join(pkg_path, "worlds", world_file_name)
-
-    # Make Gazebo prefer the Prius model bundled with this package.
-    # This model has the VLP-16 3D LiDAR mounted on the roof.
-    gcamp_model_path = os.path.join(pkg_path, "models")
-    existing_model_path = os.environ.get('GAZEBO_MODEL_PATH', '')
-    gazebo_model_path = gcamp_model_path + (os.pathsep + existing_model_path if existing_model_path else '')
-
-    # Ensure Gazebo can find libgazebo_ros_velodyne_laser.so from the workspace install.
-    ws_install_path = os.path.abspath(os.path.join(pkg_path, '..', '..', '..'))
-    velodyne_plugin_path = os.path.join(ws_install_path, 'velodyne_gazebo_plugins', 'lib')
-    existing_plugin_path = os.environ.get('GAZEBO_PLUGIN_PATH', '')
-    gazebo_plugin_path = velodyne_plugin_path + (os.pathsep + existing_plugin_path if existing_plugin_path else '')
-
-    pkg_gazebo_ros = FindPackageShare(package='gazebo_ros').find('gazebo_ros')
-
-    set_gazebo_model_path = SetEnvironmentVariable(
-        name='GAZEBO_MODEL_PATH',
-        value=gazebo_model_path
+    pose_arguments = [
+        DeclareLaunchArgument(
+            'x',
+            default_value='0'),
+        DeclareLaunchArgument(
+            'y',
+            default_value='0'),
+        DeclareLaunchArgument(
+            'z',
+            default_value='0.15'),
+        DeclareLaunchArgument(
+            'roll',
+            default_value='0'),
+        DeclareLaunchArgument(
+            'pitch',
+            default_value='0'),
+        DeclareLaunchArgument(
+            'yaw',
+            default_value='0'),
+    ]
+    set_resource_path = SetEnvironmentVariable(
+        name='GZ_SIM_RESOURCE_PATH',
+        value=resource_path,
     )
-
-    set_gazebo_plugin_path = SetEnvironmentVariable(
-        name='GAZEBO_PLUGIN_PATH',
-        value=gazebo_plugin_path
+    gazebo = OpaqueFunction(
+        function=launch_gazebo,
+        kwargs={
+            'package_share': package_share,
+            'gz_launch': gz_launch,
+        },
     )
-
-    # Start Gazebo server
-    start_gazebo_server_cmd = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(os.path.join(pkg_gazebo_ros, 'launch', 'gzserver.launch.py')),
-        launch_arguments={
-            'world': world_path,
-            # 'publish_rate': publish_rate
-        }.items()
+    robot_state_publisher = Node(
+        package='robot_state_publisher',
+        executable='robot_state_publisher',
+        parameters=[{
+            'robot_description': robot_description,
+            'use_sim_time': True,
+        }],
+        output='screen',
     )
-
-    # Start Gazebo client (3D window) — only when gui:=true.
-    start_gazebo_client_cmd = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(os.path.join(pkg_gazebo_ros, 'launch', 'gzclient.launch.py')),
-        condition=IfCondition(LaunchConfiguration('gui')),
-        launch_arguments={
-        }.items()
-    )
-
-    rsp = IncludeLaunchDescription(
-                PythonLaunchDescriptionSource([os.path.join(
-                    get_package_share_directory(package_name),'launch','rsp.launch.py'
-                )]), launch_arguments={'use_sim_time': 'true', 'use_ros2_control': 'true'}.items()
-    )
-
-    joystick = IncludeLaunchDescription(
-                PythonLaunchDescriptionSource([os.path.join(
-                    get_package_share_directory(package_name),'launch','joystick.launch.py'
-                )]), launch_arguments={'use_sim_time': 'true'}.items()
-    )
-
-    # twist_mux_params = os.path.join(get_package_share_directory(package_name),'config','twist_mux.yaml')
-    # twist_mux = Node(
-    #         package="twist_mux",
-    #         executable="twist_mux",
-    #         parameters=[twist_mux_params, {'use_sim_time': True}],
-    #         remappings=[('/cmd_vel_out','/diff_cont/cmd_vel_unstamped')]
-    #     )
-
-    gazebo_params_file = os.path.join(get_package_share_directory(package_name),'config','gazebo_params.yaml')
-
-    # Include the Gazebo launch file, provided by the gazebo_ros package
-    gazebo = IncludeLaunchDescription(
-                PythonLaunchDescriptionSource([os.path.join(
-                    get_package_share_directory('gazebo_ros'), 'launch', 'gazebo.launch.py')]),
-                    launch_arguments={'extra_gazebo_args': '--ros-args --params-file ' + gazebo_params_file}.items()
-             )
-
-    # Run the spawner node from the gazebo_ros package. The entity name doesn't really matter if you only have a single robot.
-    spawn_entity = Node(package='gazebo_ros', executable='spawn_entity.py',
-        arguments=['-topic', 'robot_description',
-                   '-entity', 'my_bot'
-                    # '-x', '0',      # x-coordinate
-                    # '-y', '0',      # y-coordinate
-                    # '-z', '0.1',    # z-coordinate
-                    # '-Y', '-1.57',      # Yaw in radians(π/2 radians =  90 degrees)
-                    # '-R', '0',      # Roll in radians
-                    # '-P', '0'       # Pitch in radians
-                ],
-        output='screen')
-
-
-    diff_drive_spawner = Node(
-        package="controller_manager",
-        executable="spawner",
-        arguments=["diff_cont"],
-    )
-
-    joint_broad_spawner = Node(
-        package="controller_manager",
-        executable="spawner",
-        arguments=["joint_broad"],
-    )
-
-
-    # Static TF for the VLP-16 LiDAR mounted on the Prius roof.
-    # Gazebo publishes /points_raw with frame_id=velodyne, but it does not
-    # publish the chassis -> velodyne transform for this SDF-only model.
-    velodyne_tf_pub = Node(
-        package='tf2_ros',
-        executable='static_transform_publisher',
-        name='chassis_to_velodyne_tf',
+    spawn_robot = Node(
+        package='ros_gz_sim',
+        executable='create',
         arguments=[
-            '--x', '0', '--y', '0.40', '--z', '2.0',
-            '--roll', '0', '--pitch', '0', '--yaw', '-1.57079632679',
-            '--frame-id', 'chassis', '--child-frame-id', 'velodyne'
+            '-topic', 'robot_description',
+            '-name', 'gcamp_robot',
+            '-x', LaunchConfiguration('x'),
+            '-y', LaunchConfiguration('y'),
+            '-z', LaunchConfiguration('z'),
+            '-R', LaunchConfiguration('roll'),
+            '-P', LaunchConfiguration('pitch'),
+            '-Y', LaunchConfiguration('yaw'),
         ],
-        output='screen'
+        output='screen',
     )
-
-    base_to_chassis_tf = Node(
-        package='tf2_ros',
-        executable='static_transform_publisher',
-        name='base_to_chassis_tf',
+    controller_spawner = Node(
+        package='controller_manager',
+        executable='spawner',
         arguments=[
-            '0', '0', '0',   # X, Y, Z (Giả sử chassis và base_link trùng nhau)
-            '0', '0', '0',   # Roll, Pitch, Yaw
-            'base_link', 'chassis'  # <--- Nếu Bước 1 ra 'base_footprint', hãy thay 'base_link' bằng 'base_footprint'
+            'joint_state_broadcaster', 'wheel_velocity_controller',
+            '--controller-manager-timeout', '60',
+            '--switch-timeout', '60',
+            '--service-call-timeout', '60',
+            '--activate-as-group',
+            '--param-file', controllers_config,
         ],
-        output='screen'
+        output='screen',
+    )
+    diff_drive_adapter = Node(
+        package='gcamp_gazebo',
+        executable='diff_drive_adapter.py',
+        parameters=[{'use_sim_time': True}],
+        output='screen',
+    )
+    start_controllers = RegisterEventHandler(
+        OnProcessExit(
+            target_action=spawn_robot,
+            on_exit=[controller_spawner, diff_drive_adapter],
+        )
+    )
+    sensor_bridge = Node(
+        package='ros_gz_bridge',
+        executable='parameter_bridge',
+        parameters=[{
+            'config_file': bridge_config,
+            'use_sim_time': True,
+        }],
+        output='screen',
     )
 
-
-    # Code for delaying a node (I haven't tested how effective it is)
-    # 
-    # First add the below lines to imports
-    # from launch.actions import RegisterEventHandler
-    # from launch.event_handlers import OnProcessExit
-    #
-    # Then add the following below the current diff_drive_spawner
-    # delayed_diff_drive_spawner = RegisterEventHandler(
-    #     event_handler=OnProcessExit(
-    #         target_action=spawn_entity,
-    #         on_exit=[diff_drive_spawner],
-    #     )
-    # )
-    #
-    # Replace the diff_drive_spawner in the final return with delayed_diff_drive_spawner
-
-
-
-    # Launch them all!
     return LaunchDescription([
+        declare_world,
         declare_gui,
-        set_gazebo_model_path,
-        set_gazebo_plugin_path,
-        velodyne_tf_pub,
-        # base_to_chassis_tf,
-        # rsp,
-        # joystick,
-        # twist_mux,
-        # gazebo,
-        start_gazebo_server_cmd,
-        start_gazebo_client_cmd,
-        # spawn_entity,
-        # diff_drive_spawner,
-        # joint_broad_spawner
+        *pose_arguments,
+        set_resource_path,
+        gazebo,
+        robot_state_publisher,
+        spawn_robot,
+        start_controllers,
+        sensor_bridge,
     ])
