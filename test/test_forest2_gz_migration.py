@@ -10,6 +10,14 @@ PACKAGE_ROOT = Path(__file__).resolve().parents[1]
 WORLD_NAMES = ('forest2_gz.sdf', 'forest3_gz.sdf')
 
 
+def tree_models(path):
+    root = ET.parse(path).getroot()
+    return [
+        model for model in root.findall('.//model')
+        if model.get('name', '').startswith('Tree 7')
+    ]
+
+
 @pytest.mark.parametrize('world_name', WORLD_NAMES)
 def test_gz_world_is_valid_xml_without_classic_plugins(world_name):
     world = PACKAGE_ROOT / 'worlds' / world_name
@@ -40,6 +48,24 @@ def test_tree_mesh_and_texture_are_packaged():
     assert (tree / 'meshes' / 'tree_7.obj').is_file()
     assert (tree / 'meshes' / 'tree_7.mtl').is_file()
     assert (tree / 'meshes' / 'Bark___0.jpg').is_file()
+
+
+@pytest.mark.parametrize('sdf_path', (
+    PACKAGE_ROOT / 'models' / 'tree_7' / 'model.sdf',
+    *(PACKAGE_ROOT / 'worlds' / name for name in WORLD_NAMES),
+))
+def test_tree_collision_is_simple_cylinder_and_visual_keeps_mesh(sdf_path):
+    models = tree_models(sdf_path)
+    assert models
+    for model in models:
+        collision = model.find('./link/collision')
+        assert collision is not None
+        assert collision.find('./geometry/mesh') is None
+        assert collision.findtext('./geometry/cylinder/radius') == '0.45'
+        assert collision.findtext('./geometry/cylinder/length') == '8.6'
+        assert collision.findtext('./pose') == '0 4.3 0 1.57079632679 0 0'
+        assert model.findtext('./link/visual/geometry/mesh/uri') == (
+            'model://tree_7/meshes/tree_7.obj')
 
 
 @pytest.mark.parametrize('world_name', WORLD_NAMES)

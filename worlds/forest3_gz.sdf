@@ -123,12 +123,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -162,12 +163,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -201,12 +203,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -240,12 +243,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -279,12 +283,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -318,12 +323,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -357,12 +363,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -396,12 +403,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -435,12 +443,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -474,12 +483,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -513,12 +523,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -552,12 +563,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -591,12 +603,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -630,12 +643,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -669,12 +683,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -708,12 +723,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -747,12 +763,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -786,12 +803,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -825,12 +843,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -864,12 +883,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -903,12 +923,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -942,12 +963,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -981,12 +1003,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -1020,12 +1043,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -1059,12 +1083,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -1098,12 +1123,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -1137,12 +1163,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -1176,12 +1203,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -1215,12 +1243,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -1254,12 +1283,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -1293,12 +1323,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -1332,12 +1363,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -1371,12 +1403,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -1410,12 +1443,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -1449,12 +1483,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -1488,12 +1523,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -1527,12 +1563,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
@@ -1566,12 +1603,13 @@
       <link name='link'>
         <pose>0 0 0 0 -0 0</pose>
         <collision name='collision'>
-          <geometry>
-            <mesh>
-              <scale>5 5 5</scale>
-              <uri>model://tree_7/meshes/tree_7.obj</uri>
-            </mesh>
-          </geometry>
+          <pose>0 4.3 0 1.57079632679 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.45</radius>
+            <length>8.6</length>
+          </cylinder>
+        </geometry>
           <max_contacts>10</max_contacts>
           <surface>
             <contact>
