@@ -4,9 +4,12 @@ from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.actions import OpaqueFunction
+from launch.actions import RegisterEventHandler
 from launch.actions import SetEnvironmentVariable
+from launch.event_handlers import OnProcessExit
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration
+from launch.substitutions import Command, LaunchConfiguration
+from launch_ros.actions import Node
 
 
 WORLD_FILES = {
@@ -51,6 +54,13 @@ def generate_launch_description():
     resource_path = model_path + (
         os.pathsep + existing_resources if existing_resources else '')
     gz_launch = os.path.join(ros_gz_share, 'launch', 'gz_sim.launch.py')
+    xacro_path = os.path.join(
+        package_share, 'description', 'robot.urdf.xacro')
+    robot_description = Command([
+        'xacro ', xacro_path,
+        ' use_ros2_control:=true',
+        ' sim_mode:=true',
+    ])
 
     declare_world = DeclareLaunchArgument(
         'world',
@@ -62,6 +72,26 @@ def generate_launch_description():
         default_value='true',
         description='Open the Gazebo Sim graphical client.',
     )
+    pose_arguments = [
+        DeclareLaunchArgument(
+            'x',
+            default_value='0'),
+        DeclareLaunchArgument(
+            'y',
+            default_value='0'),
+        DeclareLaunchArgument(
+            'z',
+            default_value='0.15'),
+        DeclareLaunchArgument(
+            'roll',
+            default_value='0'),
+        DeclareLaunchArgument(
+            'pitch',
+            default_value='0'),
+        DeclareLaunchArgument(
+            'yaw',
+            default_value='0'),
+    ]
     set_resource_path = SetEnvironmentVariable(
         name='GZ_SIM_RESOURCE_PATH',
         value=resource_path,
@@ -73,10 +103,62 @@ def generate_launch_description():
             'gz_launch': gz_launch,
         },
     )
+    robot_state_publisher = Node(
+        package='robot_state_publisher',
+        executable='robot_state_publisher',
+        parameters=[{
+            'robot_description': robot_description,
+            'use_sim_time': True,
+        }],
+        output='screen',
+    )
+    spawn_robot = Node(
+        package='ros_gz_sim',
+        executable='create',
+        arguments=[
+            '-topic', 'robot_description',
+            '-name', 'gcamp_robot',
+            '-x', LaunchConfiguration('x'),
+            '-y', LaunchConfiguration('y'),
+            '-z', LaunchConfiguration('z'),
+            '-R', LaunchConfiguration('roll'),
+            '-P', LaunchConfiguration('pitch'),
+            '-Y', LaunchConfiguration('yaw'),
+        ],
+        output='screen',
+    )
+    joint_state_spawner = Node(
+        package='controller_manager',
+        executable='spawner',
+        arguments=[
+            'joint_state_broadcaster',
+            '--controller-manager-timeout', '60',
+        ],
+        output='screen',
+    )
+    diff_drive_spawner = Node(
+        package='controller_manager',
+        executable='spawner',
+        arguments=[
+            'diff_cont',
+            '--controller-manager-timeout', '60',
+        ],
+        output='screen',
+    )
+    start_controllers = RegisterEventHandler(
+        OnProcessExit(
+            target_action=spawn_robot,
+            on_exit=[joint_state_spawner, diff_drive_spawner],
+        )
+    )
 
     return LaunchDescription([
         declare_world,
         declare_gui,
+        *pose_arguments,
         set_resource_path,
         gazebo,
+        robot_state_publisher,
+        spawn_robot,
+        start_controllers,
     ])
