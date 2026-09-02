@@ -52,6 +52,7 @@ def test_launch_uses_grouped_controller_spawner_and_adapter():
     assert "'joint_state_broadcaster', 'wheel_velocity_controller'" in source
     assert "'--activate-as-group'" in source
     assert "'--switch-timeout', '60'" in source
+    assert "'--param-file', controllers_config" in source
     assert "executable='diff_drive_adapter.py'" in source
 
 

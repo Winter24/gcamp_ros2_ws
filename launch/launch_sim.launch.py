@@ -58,6 +58,8 @@ def generate_launch_description():
         package_share, 'description', 'robot.urdf.xacro')
     bridge_config = os.path.join(
         package_share, 'config', 'gz_bridge.yaml')
+    controllers_config = os.path.join(
+        package_share, 'config', 'gz_controllers.yaml')
     robot_description = Command([
         'xacro ', xacro_path,
         ' use_ros2_control:=true',
@@ -137,6 +139,7 @@ def generate_launch_description():
             '--controller-manager-timeout', '60',
             '--switch-timeout', '60',
             '--activate-as-group',
+            '--param-file', controllers_config,
         ],
         output='screen',
     )
