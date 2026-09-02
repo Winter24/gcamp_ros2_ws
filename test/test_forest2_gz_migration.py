@@ -77,6 +77,16 @@ def test_world_has_no_classic_material_or_saved_state(world_name):
     assert root.find('./world/state') is None
 
 
+@pytest.mark.parametrize('world_name', WORLD_NAMES)
+def test_forest_physics_runs_at_100_hz(world_name):
+    root = ET.parse(PACKAGE_ROOT / 'worlds' / world_name).getroot()
+    physics = root.find('./world/physics')
+    assert physics is not None
+    assert physics.findtext('max_step_size') == '0.01'
+    assert physics.findtext('real_time_update_rate') == '100'
+    assert physics.findtext('real_time_factor') == '1'
+
+
 def test_launch_uses_ros_gz_sim_and_forest2_gz():
     source = (PACKAGE_ROOT / 'launch' / 'launch_sim.launch.py').read_text(
         encoding='utf-8')
