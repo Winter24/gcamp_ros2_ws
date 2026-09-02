@@ -139,6 +139,8 @@ def main(args=None):
     node = DiffDriveAdapter()
     try:
         rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
     finally:
         node.destroy_node()
         rclpy.shutdown()

@@ -138,6 +138,7 @@ def test_bridge_config_exposes_public_sensor_topics():
         assert entry['gz_type_name'] == gz_type
         assert entry['direction'] == 'GZ_TO_ROS'
         assert entry.get('frame_id') == frame_id
+    assert by_topic['/points_raw']['gz_topic_name'] == '/points_raw/points'
 
 
 def test_launch_starts_configured_parameter_bridge():

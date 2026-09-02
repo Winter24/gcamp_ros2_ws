@@ -138,6 +138,7 @@ def generate_launch_description():
             'joint_state_broadcaster', 'wheel_velocity_controller',
             '--controller-manager-timeout', '60',
             '--switch-timeout', '60',
+            '--service-call-timeout', '60',
             '--activate-as-group',
             '--param-file', controllers_config,
         ],

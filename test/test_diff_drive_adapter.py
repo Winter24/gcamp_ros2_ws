@@ -52,6 +52,7 @@ def test_launch_uses_grouped_controller_spawner_and_adapter():
     assert "'joint_state_broadcaster', 'wheel_velocity_controller'" in source
     assert "'--activate-as-group'" in source
     assert "'--switch-timeout', '60'" in source
+    assert "'--service-call-timeout', '60'" in source
     assert "'--param-file', controllers_config" in source
     assert "executable='diff_drive_adapter.py'" in source
 
@@ -59,3 +60,8 @@ def test_launch_uses_grouped_controller_spawner_and_adapter():
 def test_installed_adapter_source_is_executable():
     adapter = PACKAGE_ROOT / 'launch' / 'diff_drive_adapter.py'
     assert os.access(adapter, os.X_OK)
+
+
+def test_adapter_handles_keyboard_interrupt_cleanly():
+    source = (PACKAGE_ROOT / 'launch' / 'diff_drive_adapter.py').read_text()
+    assert 'except KeyboardInterrupt:' in source
