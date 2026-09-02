@@ -1,6 +1,7 @@
 from pathlib import Path
 import importlib.util
 import math
+import os
 
 import pytest
 
@@ -52,3 +53,8 @@ def test_launch_uses_grouped_controller_spawner_and_adapter():
     assert "'--activate-as-group'" in source
     assert "'--switch-timeout', '60'" in source
     assert "executable='diff_drive_adapter.py'" in source
+
+
+def test_installed_adapter_source_is_executable():
+    adapter = PACKAGE_ROOT / 'launch' / 'diff_drive_adapter.py'
+    assert os.access(adapter, os.X_OK)
