@@ -129,28 +129,27 @@ def generate_launch_description():
         ],
         output='screen',
     )
-    joint_state_spawner = Node(
+    controller_spawner = Node(
         package='controller_manager',
         executable='spawner',
         arguments=[
-            'joint_state_broadcaster',
+            'joint_state_broadcaster', 'wheel_velocity_controller',
             '--controller-manager-timeout', '60',
+            '--switch-timeout', '60',
+            '--activate-as-group',
         ],
         output='screen',
     )
-    diff_drive_spawner = Node(
-        package='controller_manager',
-        executable='spawner',
-        arguments=[
-            'diff_cont',
-            '--controller-manager-timeout', '60',
-        ],
+    diff_drive_adapter = Node(
+        package='gcamp_gazebo',
+        executable='diff_drive_adapter.py',
+        parameters=[{'use_sim_time': True}],
         output='screen',
     )
     start_controllers = RegisterEventHandler(
         OnProcessExit(
             target_action=spawn_robot,
-            on_exit=[joint_state_spawner, diff_drive_spawner],
+            on_exit=[controller_spawner, diff_drive_adapter],
         )
     )
     sensor_bridge = Node(

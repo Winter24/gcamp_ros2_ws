@@ -171,29 +171,57 @@ Run focused pytest, xacro/check_urdf, both SDF validators, YAML parsing, and lau
 
 ---
 
-### Task 4: Integrated runtime verification
+### Task 4: Lyrical differential-drive adapter and integrated verification
 
-**Files:** Modify implementation only if runtime evidence produces a reproducible failure; add a failing regression test before each fix.
+**Files:**
+- Create: `launch/diff_drive_adapter.py`
+- Create: `test/test_diff_drive_adapter.py`
+- Modify: `config/gz_controllers.yaml`
+- Modify: `launch/launch_sim.launch.py`
+- Modify: `CMakeLists.txt`
+- Modify: `package.xml`
 
-**Interfaces:** Produces one-command working robot simulation in both worlds.
+**Interfaces:** Consumes `/cmd_vel` and `/joint_states`; publishes
+`/wheel_velocity_controller/commands`, `/odom`, and odom TF. Produces
+one-command working robot simulation in both worlds.
 
-- [ ] **Step 1: Build isolated install**
+- [ ] **Step 1: Write failing kinematics and integration tests**
+
+Test straight, rotational, and curved Twist-to-wheel conversion using wheel
+separation `0.297` and radius `0.033`. Test straight and rotational odometry
+integration from left/right wheel deltas. Assert launch starts the adapter and
+one grouped controller spawner with a 60-second switch timeout. Verify RED.
+
+- [ ] **Step 2: Replace the broken Lyrical controller**
+
+Configure `forward_command_controller/ForwardCommandController` as
+`wheel_velocity_controller` for both wheel joints with interface `velocity`.
+Replace the manifest dependency on `diff_drive_controller` with
+`forward_command_controller`.
+
+- [ ] **Step 3: Implement and launch the adapter**
+
+Implement standard differential-drive inverse kinematics, joint-position
+odometry, a 0.5-second command timeout, `/odom`, and odom TF. Install the script
+through CMake. Spawn joint-state and wheel-velocity controllers together with
+`--activate-as-group --switch-timeout 60`, then start the adapter.
+
+- [ ] **Step 4: Build isolated install**
 
 Use the worktree as `--base-paths` and temporary build/install/log directories. Expect `Finished <<< gcamp_gazebo`.
 
-- [ ] **Step 2: Verify forest2 spawn and control**
+- [ ] **Step 5: Verify forest2 spawn and control**
 
 Launch `world:=forest2 gui:=false`. Verify `gcamp_robot` exists, both controllers are active, `/cmd_vel` has a subscriber, and `/joint_states` plus `/odom` publish. Send 0.5 m/s on `/cmd_vel` for two seconds and verify odometry displacement and nonzero wheel velocity.
 
-- [ ] **Step 3: Verify sensor data and frames**
+- [ ] **Step 6: Verify sensor data and frames**
 
 Receive one message on all five bridged topics. Verify types and frames, TF from `base_link` to every sensor frame, camera and VLP near 10 Hz, and continuous IMU output.
 
-- [ ] **Step 4: Verify forest3 and pose override**
+- [ ] **Step 7: Verify forest3 and pose override**
 
 Launch headless with `world:=forest3 x:=1 y:=2 z:=0.15 yaw:=1.57`. Verify spawn, controllers, and one message from every sensor without missing plugin/resource errors.
 
-- [ ] **Step 5: Fresh completion checks**
+- [ ] **Step 8: Fresh completion checks**
 
 Run focused tests, xacro/check_urdf, both SDF validators, isolated build, and headless smoke tests. Run `git diff --check` and require a clean branch. Record the unrelated full-suite blocker if `torch` remains unavailable.
-

@@ -43,6 +43,7 @@ install(DIRECTORY maps
 
 install(PROGRAMS
   launch/dynamic_tf_broadcaster.py
+  launch/diff_drive_adapter.py
   launch/detect.py
   launch/lane_detect.py
   launch/hybrid_pure_pursuit.py

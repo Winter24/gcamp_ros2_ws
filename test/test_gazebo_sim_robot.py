@@ -30,7 +30,7 @@ def test_package_declares_simulation_runtime_dependencies():
     dependencies = {node.text for node in root.findall('exec_depend')}
     assert {
         'controller_manager',
-        'diff_drive_controller',
+        'forward_command_controller',
         'gz_ros2_control',
         'joint_state_broadcaster',
         'robot_state_publisher',
@@ -57,9 +57,9 @@ def test_hardware_xacro_keeps_arduino_control():
 
 def test_controller_config_preserves_robot_geometry_and_topics():
     text = (PACKAGE_ROOT / 'config' / 'gz_controllers.yaml').read_text()
-    assert 'wheel_separation: 0.297' in text
-    assert 'wheel_radius: 0.033' in text
-    assert 'use_stamped_vel: false' in text
+    assert 'forward_command_controller/ForwardCommandController' in text
+    assert 'joints: [left_wheel_joint, right_wheel_joint]' in text
+    assert 'interface_name: velocity' in text
 
 
 def test_launch_spawns_robot_controllers_at_approved_pose():
@@ -69,7 +69,7 @@ def test_launch_spawns_robot_controllers_at_approved_pose():
     assert "executable='create'" in source
     assert "package='controller_manager'" in source
     assert "'joint_state_broadcaster'" in source
-    assert "'diff_cont'" in source
+    assert "'wheel_velocity_controller'" in source
     expected_defaults = {
         'x': '0',
         'y': '0',

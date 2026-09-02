@@ -96,6 +96,15 @@ the entity and transforms from the base through all sensor frames.
 Load `gz_ros2_control`, activate the joint-state and differential-drive
 controllers, command `/cmd_vel`, and verify wheel state and odometry output.
 
+ROS 2 Lyrical's packaged `diff_drive_controller` rejects valid positive wheel
+geometry during parameter initialization. The simulation therefore uses
+`forward_command_controller/ForwardCommandController` for the two wheel
+velocity interfaces. A package-owned `diff_drive_adapter.py` converts public
+`geometry_msgs/Twist` commands to wheel angular velocities and integrates wheel
+joint positions into `/odom` plus the `odom` to `base_link` transform. This
+keeps `gz_ros2_control` and all public interfaces while avoiding the broken
+controller binary.
+
 ### Stage 3: Sensors and Bridge
 
 Enable native camera, IMU, and GPU lidar sensors; bridge their output and clock;

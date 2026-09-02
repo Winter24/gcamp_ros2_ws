@@ -6,17 +6,10 @@ controller_manager:
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
 
-    diff_cont:
-      type: diff_drive_controller/DiffDriveController
+    wheel_velocity_controller:
+      type: forward_command_controller/ForwardCommandController
 
-diff_cont:
+wheel_velocity_controller:
   ros__parameters:
-    left_wheel_names: [left_wheel_joint]
-    right_wheel_names: [right_wheel_joint]
-    wheel_separation: 0.297
-    wheel_radius: 0.033
-    base_frame_id: base_link
-    odom_frame_id: odom
-    publish_rate: 50.0
-    enable_odom_tf: true
-    use_stamped_vel: false
+    joints: [left_wheel_joint, right_wheel_joint]
+    interface_name: velocity
