@@ -56,6 +56,8 @@ def generate_launch_description():
     gz_launch = os.path.join(ros_gz_share, 'launch', 'gz_sim.launch.py')
     xacro_path = os.path.join(
         package_share, 'description', 'robot.urdf.xacro')
+    bridge_config = os.path.join(
+        package_share, 'config', 'gz_bridge.yaml')
     robot_description = Command([
         'xacro ', xacro_path,
         ' use_ros2_control:=true',
@@ -151,6 +153,15 @@ def generate_launch_description():
             on_exit=[joint_state_spawner, diff_drive_spawner],
         )
     )
+    sensor_bridge = Node(
+        package='ros_gz_bridge',
+        executable='parameter_bridge',
+        parameters=[{
+            'config_file': bridge_config,
+            'use_sim_time': True,
+        }],
+        output='screen',
+    )
 
     return LaunchDescription([
         declare_world,
@@ -161,4 +172,5 @@ def generate_launch_description():
         robot_state_publisher,
         spawn_robot,
         start_controllers,
+        sensor_bridge,
     ])

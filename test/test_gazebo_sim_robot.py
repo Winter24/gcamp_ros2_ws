@@ -2,7 +2,9 @@ from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 
+import pytest
 import xacro
+import yaml
 
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[1]
@@ -17,6 +19,10 @@ def robot_xml(sim_mode):
         },
     )
     return document.toxml()
+
+
+def simulation_robot_root():
+    return ET.fromstring(robot_xml(sim_mode=True))
 
 
 def test_package_declares_simulation_runtime_dependencies():
@@ -75,3 +81,67 @@ def test_launch_spawns_robot_controllers_at_approved_pose():
     for name, value in expected_defaults.items():
         declaration = rf"'{name}',\s+default_value='{value}'"
         assert re.search(declaration, source)
+
+
+def test_simulation_uses_native_camera_imu_and_true_vlp16():
+    root = simulation_robot_root()
+    sensors = root.findall('.//sensor')
+    sensor_types = [sensor.get('type') for sensor in sensors]
+    assert sensor_types.count('camera') == 1
+    assert sensor_types.count('imu') == 1
+    assert sensor_types.count('gpu_lidar') == 1
+    assert not any(
+        'libgazebo' in plugin.get('filename', '')
+        for plugin in root.findall('.//plugin')
+    )
+    lidar = next(sensor for sensor in sensors if sensor.get('type') == 'gpu_lidar')
+    assert lidar.findtext('./update_rate') == '10'
+    assert lidar.findtext('./lidar/scan/horizontal/samples') == '3600'
+    assert lidar.findtext('./lidar/scan/vertical/samples') == '16'
+    assert float(lidar.findtext('./lidar/scan/horizontal/min_angle')) == pytest.approx(-3.141592653589793)
+    assert float(lidar.findtext('./lidar/scan/horizontal/max_angle')) == pytest.approx(3.141592653589793)
+
+
+@pytest.mark.parametrize('world_name', ('forest2_gz.sdf', 'forest3_gz.sdf'))
+def test_world_loads_required_gazebo_sim_systems(world_name):
+    root = ET.parse(PACKAGE_ROOT / 'worlds' / world_name).getroot()
+    filenames = {plugin.get('filename') for plugin in root.findall('./world/plugin')}
+    assert {
+        'gz-sim-physics-system',
+        'gz-sim-user-commands-system',
+        'gz-sim-scene-broadcaster-system',
+        'gz-sim-sensors-system',
+        'gz-sim-imu-system',
+    } <= filenames
+
+
+def test_bridge_config_exposes_public_sensor_topics():
+    config = yaml.safe_load(
+        (PACKAGE_ROOT / 'config' / 'gz_bridge.yaml').read_text())
+    by_topic = {entry['ros_topic_name']: entry for entry in config}
+    expected = {
+        '/clock': ('rosgraph_msgs/msg/Clock', 'gz.msgs.Clock', None),
+        '/camera/image_raw': (
+            'sensor_msgs/msg/Image', 'gz.msgs.Image', 'camera_link_optical'),
+        '/camera/camera_info': (
+            'sensor_msgs/msg/CameraInfo', 'gz.msgs.CameraInfo',
+            'camera_link_optical'),
+        '/imu': ('sensor_msgs/msg/Imu', 'gz.msgs.IMU', 'imu_link'),
+        '/points_raw': (
+            'sensor_msgs/msg/PointCloud2', 'gz.msgs.PointCloudPacked',
+            'velodyne'),
+    }
+    assert set(by_topic) == set(expected)
+    for topic, (ros_type, gz_type, frame_id) in expected.items():
+        entry = by_topic[topic]
+        assert entry['ros_type_name'] == ros_type
+        assert entry['gz_type_name'] == gz_type
+        assert entry['direction'] == 'GZ_TO_ROS'
+        assert entry.get('frame_id') == frame_id
+
+
+def test_launch_starts_configured_parameter_bridge():
+    source = (PACKAGE_ROOT / 'launch' / 'launch_sim.launch.py').read_text()
+    assert "package='ros_gz_bridge'" in source
+    assert "executable='parameter_bridge'" in source
+    assert "'gz_bridge.yaml'" in source

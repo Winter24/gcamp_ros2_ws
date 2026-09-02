@@ -35,12 +35,16 @@
 
 
 
-    <gazebo reference="camera_link">
+    <xacro:if value="$(arg sim_mode)">
+      <gazebo reference="camera_link">
         <material>Gazebo/Black</material>
 
         <sensor name="camera" type="camera">
             <pose> 0 0 0 0 0 0 </pose>
+            <topic>/camera/image_raw</topic>
+            <gz_frame_id>camera_link_optical</gz_frame_id>
             <visualize>true</visualize>
+            <always_on>true</always_on>
             <update_rate>10</update_rate>
             <camera>
                 <horizontal_fov>1.089</horizontal_fov>
@@ -54,10 +58,8 @@
                     <far>8.0</far>
                 </clip>
             </camera>
-            <plugin name="camera_controller" filename="libgazebo_ros_camera.so">
-                <frame_name>camera_link_optical</frame_name>
-            </plugin>
         </sensor>
-    </gazebo>
+      </gazebo>
+    </xacro:if>
 
 </robot>
